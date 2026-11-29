@@ -223,6 +223,24 @@ Lo que hace este pipeline es **entrega continua** (*Continuous Delivery*): deja 
 
 Requisitos para ejecutarlo: Docker disponible en el agente de Jenkins y una credencial de tipo *Username with password* con id `dockerhub`, con un token de acceso de Docker Hub (no la contraseña de la cuenta).
 
+### Evidencias del CD
+
+Jenkins se ejecutó en local como contenedor de Docker, usando el Docker del equipo para construir y publicar la imagen. El job es de tipo *Pipeline script from SCM*: lee el Jenkinsfile directamente desde la rama `main` del repositorio, así que el pipeline versionado en GitHub es la única fuente de verdad.
+
+Build #1 terminado con éxito, tomando la revisión de `origin/main`:
+
+![Build exitoso en Jenkins](capturas/11-jenkins-build-exitoso.png)
+
+Los stages en orden y en verde, con su duración. "Construir imagen Docker" tardó unos 3 minutos porque en la primera ejecución descarga las imágenes base y las dependencias. En *Post Actions* se ve el `docker logout` quitando las credenciales:
+
+![Stages del pipeline](capturas/12-jenkins-stages.png)
+
+Jenkins hace un checkout automático (*Checkout SCM*) antes de los stages, por lo que el stage "Clonar repositorio" lo repite. Se dejó explícito porque la actividad pide ese stage; para evitar la doble descarga se podría usar `options { skipDefaultCheckout() }`.
+
+La imagen quedó publicada en Docker Hub con sus dos etiquetas, `1` (el número del build) y `latest`:
+
+![Imagen publicada en Docker Hub](capturas/13-dockerhub-imagen-publicada.png)
+
 ## 8. Imagen Docker
 
 Archivo: `Dockerfile`
