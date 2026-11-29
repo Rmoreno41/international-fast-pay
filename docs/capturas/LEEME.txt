@@ -1,1 +1,0 @@
-Guardar aquí las capturas del pipeline de GitHub Actions y de Jenkins en ejecución.
