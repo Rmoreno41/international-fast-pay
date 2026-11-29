@@ -263,20 +263,3 @@ docker run --rm -p 8080:8080 international-fast-pay:local
 
 ![Contenedor respondiendo](capturas/07-contenedor-local-estado.png)
 
-## 9. Lecciones aprendidas
-
-- **Las rutas son exactas.** La primera vez el pipeline no se ejecutó porque la carpeta se llamaba `.gitHub` (con mayúscula). Windows no distingue mayúsculas, pero GitHub sí, y solo busca workflows en `.github/workflows`.
-- **Revisar el PR antes de integrar.** Un Jenkinsfile se integró incompleto porque la versión final no estaba guardada en el editor. La pestaña *Files changed* del PR lo habría mostrado antes del merge.
-- **Fallar rápido ahorra tiempo.** Con Gitleaks al inicio, un secreto detiene el pipeline en 7 segundos en lugar de esperar la compilación.
-- **La caché importa.** La caché de Maven en el CI y el orden de capas en el Dockerfile reducen notablemente los tiempos de las ejecuciones siguientes.
-- **La protección de rama convierte el CI en una regla.** Sin ella, el CI solo avisa; con ella, un cambio que no pasa no puede llegar a `main`.
-
-## 10. Próximos pasos
-
-Según las fases del proyecto del curso:
-
-1. Ejecutar el pipeline de Jenkins y publicar la imagen en Docker Hub.
-2. Reemplazar el stage "Desplegar" por el despliegue en un clúster de Kubernetes.
-3. Agregar más validaciones de seguridad, como el escaneo de la imagen con Trivy.
-4. Habilitar el monitoreo de la aplicación.
-
