@@ -1,0 +1,24 @@
+name: Continuous Integration International Fast Pay
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descarga del Repositorio
+        uses: actions/checkout@v7 
+      - name: Instalar Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Instalar dependencias
+        run: mvn -B dependency:go-offline
+      - name: Compilar y ejecutar pruebas
+        run: mvn -B verify
