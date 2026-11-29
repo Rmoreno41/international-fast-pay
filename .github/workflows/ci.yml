@@ -12,6 +12,12 @@ jobs:
     steps:
       - name: Descarga del Repositorio
         uses: actions/checkout@v7 
+        with:
+          fetch-depth: 0
+      - name: Detectar Secretos 
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}    
       - name: Instalar Java
         uses: actions/setup-java@v6
         with:
@@ -21,4 +27,4 @@ jobs:
       - name: Instalar dependencias
         run: mvn -B dependency:go-offline
       - name: Compilar y ejecutar pruebas
-        run: mvn -B verify
+        run: mvn -B verify      
