@@ -3,7 +3,7 @@ pipeline {
 
     // Variables comunes a todos los stages
     environment {
-        IMAGEN  = 'TU_USUARIO_DOCKERHUB/international-fast-pay'   // reemplaza por tu usuario
+        IMAGEN  = 'rmoreno41/international-fast-pay'   // reemplaza por tu usuario
         VERSION = "${env.BUILD_NUMBER}"                           // versión única por ejecución
     }
 
@@ -36,7 +36,7 @@ pipeline {
             }
         }
 
-        // ← NUEVO
+        
         // Despliegue agnóstico: la imagen versionada queda lista para cualquier
         // entorno con contenedores. En la siguiente fase se despliega en Kubernetes.
         stage('Desplegar') {
@@ -46,7 +46,6 @@ pipeline {
         }
     }
 
-    // ← NUEVO
     // Se ejecuta siempre al terminar, aunque algún stage falle:
     // cierra la sesión de Docker Hub para no dejar credenciales abiertas
     post {
