@@ -1,0 +1,27 @@
+# Valores de kube-prometheus-stack (chart 94.5.0) para el laboratorio local en Docker Desktop.
+# Instalación:
+#   helm install monitoring prometheus-community/kube-prometheus-stack --version 94.5.0 \
+#     --namespace monitoring --create-namespace -f k8s/monitoring/values.yaml
+
+# Docker Desktop no permite montar el sistema de archivos del nodo como lo espera
+# node-exporter; sin este ajuste, su pod queda en CrashLoopBackOff
+prometheus-node-exporter:
+  hostRootFsMount:
+    enabled: false
+
+prometheus:
+  # Prometheus accesible desde el PC en http://localhost:30090
+  service:
+    type: NodePort
+    nodePort: 30090
+  prometheusSpec:
+    # Recolectar cualquier ServiceMonitor del clúster, no solo los creados por este chart
+    serviceMonitorSelectorNilUsesHelmValues: false
+    # Laboratorio: conservar 2 días de métricas para no llenar el disco
+    retention: 2d
+
+grafana:
+  # Grafana accesible desde el PC en http://localhost:30300
+  service:
+    type: NodePort
+    nodePort: 30300

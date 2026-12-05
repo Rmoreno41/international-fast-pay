@@ -1,0 +1,22 @@
+# Le indica a Prometheus que recolecte las métricas de International Fast Pay
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: international-fast-pay
+  namespace: monitoring
+  labels:
+    app: international-fast-pay
+spec:
+  # Buscar Services en el namespace de la aplicación
+  namespaceSelector:
+    matchNames:
+      - default
+  # ...que tengan esta etiqueta
+  selector:
+    matchLabels:
+      app: international-fast-pay
+  # En cada pod detrás del Service, visitar /q/metrics por el puerto "http"
+  endpoints:
+    - port: http
+      path: /q/metrics
+      interval: 15s
