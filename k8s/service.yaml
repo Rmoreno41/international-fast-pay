@@ -9,6 +9,7 @@ spec:
   selector:
     app: international-fast-pay
   ports:
-    - port: 80
+    - name: http
+      port: 80
       targetPort: 8080
       nodePort: 30080
