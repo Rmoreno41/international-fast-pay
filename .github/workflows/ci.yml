@@ -15,7 +15,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Detectar Secretos 
-        uses: gitleaks/gitleaks-action@v3
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}    
       - name: Instalar Java
@@ -27,4 +27,8 @@ jobs:
       - name: Instalar dependencias
         run: mvn -B dependency:go-offline
       - name: Compilar y ejecutar pruebas
-        run: mvn -B verify      
+        run: mvn -B verify   
+      - name: Análisis de calidad con SonarCloud
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.qualitygate.wait=true     
