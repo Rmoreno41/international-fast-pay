@@ -2,102 +2,132 @@
 
 ![CI](https://github.com/Rmoreno41/international-fast-pay/actions/workflows/ci.yml/badge.svg)
 
-International Fast Pay es una solución de pagos internacionales que orquesta los pagos hacia diferentes rieles para reducir los tiempos de entrega. Este repositorio contiene una API mínima en Quarkus (Java 21) y los pipelines de integración continua (CI) y entrega continua (CD).
+International Fast Pay es una solución de pagos internacionales que orquesta los pagos hacia diferentes rieles para reducir los tiempos de entrega. Este repositorio contiene una API mínima en Quarkus (Java 21), los pipelines de integración continua (CI) y entrega continua (CD), los manifiestos de despliegue en Kubernetes y la configuración de seguridad y monitoreo.
 
-## Flujo CI/CD
+## Flujo completo
 
 ```mermaid
 flowchart LR
     A[Rama de trabajo] --> B[Pull request hacia main]
     B --> C[CI: GitHub Actions]
-    C -->|en verde| D[Merge a main]
+    C -->|Gitleaks, pruebas, SonarCloud, Snyk en verde| D[Merge a main]
     C -->|en rojo| A
     D --> E[CD: Jenkins]
     E --> F[Imagen versionada en Docker Hub]
-    F --> G[Despliegue: Kubernetes en la siguiente fase]
+    F --> G[Despliegue en Kubernetes]
+    G --> H[Prometheus recolecta métricas]
+    H --> I[Grafana: dashboard y alerta]
 ```
 
-Ningún cambio llega a `main` sin pasar por un pull request y sin que el CI quede en verde. La rama `main` está protegida con un ruleset que exige ambas cosas.
-
-## Decisión de herramientas
-
-En una etapa anterior del proyecto se diseñó la arquitectura de CI/CD sobre Azure DevOps, por ser la plataforma que usa el caso real que inspira International Fast Pay. Para este laboratorio se optó por GitHub Actions (CI) y Jenkins (CD) por dos razones:
-
-- **Costo:** Azure DevOps exige solicitar el beneficio gratuito de ejecución de pipelines para organizaciones nuevas, y el despliegue en Azure consume créditos de una suscripción. GitHub Actions es gratuito sin límite de minutos en repositorios públicos, y Jenkins es open source y corre en local con Docker.
-- **Facilidad de aprendizaje:** GitHub Actions se configura con un archivo YAML dentro del mismo repositorio, tiene una curva de aprendizaje baja y una comunidad amplia de acciones reutilizables. Jenkins, aunque tiene una curva más alta, es una de las herramientas de CD más usadas en la industria.
-
-Los principios se mantienen frente al diseño original: pipelines como código, validación de seguridad en el CI, protección de la rama principal e imágenes versionadas.
+Ningún cambio llega a `main` sin pull request y sin el CI en verde. La rama `main` está protegida con un ruleset que exige ambas cosas.
 
 ## CI con GitHub Actions
 
-Archivo: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
-
-Se ejecuta automáticamente en cada push a `main` y en cada pull request hacia `main`.
+Archivo: [`.github/workflows/ci.yml`](.github/workflows/ci.yml). Se ejecuta en cada push a `main` y en cada pull request hacia `main`.
 
 | Paso | Qué hace | Por qué |
 |---|---|---|
-| Descarga del repositorio | Descarga el código con todo el historial (`fetch-depth: 0`) | Gitleaks necesita revisar commits anteriores, no solo el código actual |
-| Detectar secretos | Revisa con Gitleaks que no haya contraseñas, tokens ni llaves en el código | Va justo después del checkout para fallar rápido: si hay un secreto, el pipeline se detiene en segundos |
-| Instalar Java | Instala Java 21 (Temurin) y guarda en caché las dependencias de Maven | La caché reduce el tiempo de las siguientes ejecuciones |
-| Instalar dependencias | `mvn -B dependency:go-offline` | Deja la descarga de dependencias como una etapa visible y separada |
-| Compilar y ejecutar pruebas | `mvn -B verify` | Compila, ejecuta las pruebas y empaqueta; si una prueba falla, el pipeline falla |
+| Descarga del repositorio | Descarga el código con todo el historial (`fetch-depth: 0`) | Gitleaks revisa commits anteriores y SonarCloud distingue el código nuevo del existente |
+| Detectar secretos | Gitleaks busca contraseñas, tokens y llaves | Va al inicio para fallar rápido. La action está fijada por SHA y no por etiqueta |
+| Instalar Java | Java 21 (Temurin) con caché de Maven | La caché reduce el tiempo de las siguientes ejecuciones |
+| Instalar dependencias | `mvn -B dependency:go-offline` | Deja la descarga de dependencias como un paso visible |
+| Compilar y ejecutar pruebas | `mvn -B verify` | Compila, prueba y genera el reporte de cobertura con JaCoCo |
+| Análisis de calidad con SonarCloud | Análisis estático (SAST) con Quality Gate | `sonar.qualitygate.wait=true` hace que el pipeline falle si el Quality Gate no pasa |
+| Análisis de dependencias con Snyk | Busca vulnerabilidades conocidas en las librerías (SCA) | Falla con vulnerabilidades altas o críticas (`--severity-threshold=high`) |
 
-Los comandos de Maven usan `-B` (modo batch) para que el pipeline no se quede esperando interacción y los logs sean legibles.
+Secretos usados en GitHub: `SONAR_TOKEN` y `SNYK_TOKEN`.
 
 ## CD con Jenkins
 
-Archivo: [`Jenkinsfile`](Jenkinsfile)
+Archivo: [`Jenkinsfile`](Jenkinsfile).
 
-| Stage | Qué hace | Por qué |
-|---|---|---|
-| Clonar repositorio | `checkout scm` | Descarga el mismo repositorio y rama desde donde Jenkins leyó el Jenkinsfile |
-| Construir imagen Docker | `docker build` con dos etiquetas: el número de build y `latest` | El número de build da versionamiento y permite volver a una versión anterior |
-| Publicar imagen | Inicia sesión en Docker Hub y publica la imagen | Las credenciales se guardan en Jenkins (id `dockerhub`), nunca en el código |
-| Desplegar | Informa la imagen lista para desplegar | El despliegue es agnóstico; en la siguiente fase se hace en Kubernetes |
+| Stage | Qué hace |
+|---|---|
+| Clonar repositorio | `checkout scm` |
+| Construir imagen Docker | `docker build` con el número de build como versión y `latest` |
+| Publicar imagen | Publica en Docker Hub con la credencial `dockerhub` |
+| Desplegar en Kubernetes | Aplica `k8s/deployment.yaml` con la imagen del build y `k8s/service.yaml`, y anota el `change-cause` con el número de build |
+| Verificar despliegue | `kubectl rollout status` con un máximo de 180 s; si los pods nuevos no quedan listos, el pipeline falla |
 
-Al terminar, el bloque `post` cierra la sesión de Docker Hub siempre, aunque algún stage falle.
+Credenciales en Jenkins: `dockerhub` (usuario y token de Docker Hub) y `kubeconfig-ifp` (archivo kubeconfig de la ServiceAccount `jenkins-deployer`).
 
-### Requisitos para ejecutarlo en Jenkins
+La imagen de Jenkins está definida en [`jenkins/Dockerfile`](jenkins/Dockerfile): Jenkins LTS con el cliente de Docker y `kubectl` en versión fija.
 
-- Docker disponible en el agente de Jenkins.
-- Una credencial de tipo *Username with password* con id `dockerhub`, con el usuario y un token de acceso de Docker Hub.
+## Kubernetes
 
-## Imagen Docker
+| Archivo | Contenido |
+|---|---|
+| [`k8s/deployment.yaml`](k8s/deployment.yaml) | 2 réplicas, límites de CPU y memoria, readinessProbe y livenessProbe sobre `/estado` |
+| [`k8s/service.yaml`](k8s/service.yaml) | Service NodePort en el puerto 30080, con el puerto nombrado `http` |
+| [`k8s/rbac/jenkins-deployer.yaml`](k8s/rbac/jenkins-deployer.yaml) | ServiceAccount de Jenkins con permisos mínimos: solo puede actualizar el Deployment y el Service de International Fast Pay |
 
-Archivo: [`Dockerfile`](Dockerfile)
+El archivo de RBAC lo aplica un administrador una sola vez. Jenkins no lo aplica, para que no pueda modificar sus propios permisos.
 
-El Dockerfile usa dos etapas (*multi-stage build*):
+## Monitoreo
 
-1. **build:** parte de una imagen con Maven y el JDK completo, descarga las dependencias y compila la aplicación. Las pruebas no se repiten porque ya corrieron en el CI.
-2. **final:** parte de una imagen que solo trae Java (JRE) y copia únicamente la aplicación compilada. Corre con un usuario sin privilegios (`USER 1001`).
+| Archivo | Contenido |
+|---|---|
+| [`k8s/monitoring/values.yaml`](k8s/monitoring/values.yaml) | Configuración de kube-prometheus-stack (chart 94.5.0) para Docker Desktop |
+| [`k8s/monitoring/servicemonitor-ifp.yaml`](k8s/monitoring/servicemonitor-ifp.yaml) | Le indica a Prometheus que recolecte `/q/metrics` de la app cada 15 s |
+| [`k8s/monitoring/dashboard-international-fast-pay.json`](k8s/monitoring/dashboard-international-fast-pay.json) | Dashboard de Grafana: pods listos, reinicios, latencia, CPU, memoria y peticiones por segundo |
 
-Así la imagen final es más pequeña y no lleva Maven, el compilador ni el código fuente.
+La app expone sus métricas con Micrometer (`quarkus-micrometer-registry-prometheus`). En Grafana hay una alerta, "International Fast Pay - pods no disponibles", que se dispara si hay menos de 2 pods listos durante 30 s.
+
+## Direcciones en el entorno local
+
+| Componente | Dirección |
+|---|---|
+| International Fast Pay | http://localhost:30080/estado |
+| Métricas de la app | http://localhost:30080/q/metrics |
+| Grafana | http://localhost:30300 (dashboard: `/d/international-fast-pay`) |
+| Prometheus | http://localhost:30090 |
+| Jenkins | http://localhost:8081 |
+
+## Montar el entorno
+
+Requisitos: Docker Desktop con Kubernetes activado, `kubectl` y Helm.
+
+```powershell
+# Permisos de Jenkins en el clúster (una sola vez, como administrador)
+kubectl apply -f k8s/rbac/jenkins-deployer.yaml
+
+# Jenkins con Docker y kubectl
+docker build -t jenkins-k8s:1.0 ./jenkins
+docker run -d --name jenkins -p 8081:8080 -v jenkins_home:/var/jenkins_home -v /var/run/docker.sock:/var/run/docker.sock jenkins-k8s:1.0
+
+# Prometheus y Grafana
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm install monitoring prometheus-community/kube-prometheus-stack --version 94.5.0 --namespace monitoring --create-namespace -f k8s/monitoring/values.yaml
+kubectl apply -f k8s/monitoring/servicemonitor-ifp.yaml
+```
+
+El dashboard se importa en Grafana desde *Dashboards → New → Import* con el archivo JSON.
+
+## Ejecutar la app en local
+
+El repositorio incluye Maven Wrapper, así que no hace falta tener Maven instalado:
+
+```powershell
+.\mvnw.cmd quarkus:dev
+```
+
+Luego abrir http://localhost:8080/estado. La respuesta es `International Fast Pay activo`.
 
 ## Estructura del repositorio
 
 | Ruta | Contenido |
 |---|---|
-| `src/main/java` | Código de la aplicación (endpoint `GET /estado`) |
-| `src/test/java` | Prueba del endpoint |
-| `pom.xml` | Dependencias y configuración de Maven |
+| `src/` | Código de la aplicación y pruebas |
+| `pom.xml`, `mvnw`, `.mvn/` | Dependencias, Maven Wrapper y versión fija de Maven |
 | `.github/workflows/ci.yml` | Pipeline de CI |
-| `Jenkinsfile` | Pipeline de CD |
-| `Dockerfile` | Construcción de la imagen |
-| `docs/` | Documentación técnica y capturas de evidencia |
-
-## Ejecutar en local
-
-Requisitos: Docker.
-
-```bash
-docker build -t international-fast-pay:local .
-docker run --rm -p 8080:8080 international-fast-pay:local
-```
-
-Luego abrir http://localhost:8080/estado. La respuesta es `International Fast Pay activo`.
+| `Jenkinsfile`, `jenkins/` | Pipeline de CD e imagen de Jenkins |
+| `Dockerfile` | Imagen de la aplicación |
+| `k8s/` | Manifiestos de Kubernetes, RBAC y monitoreo |
+| `docs/` | Documentación técnica, informe de seguridad y capturas |
 
 ## Enlaces
 
 - Imagen en Docker Hub: https://hub.docker.com/r/rmoreno41/international-fast-pay
-- Documentación técnica: [docs/](docs/)
+- Análisis en SonarCloud: https://sonarcloud.io/project/overview?id=Rmoreno41_international-fast-pay
 - Ejecuciones del CI: [pestaña Actions](https://github.com/Rmoreno41/international-fast-pay/actions)
+- Documentación técnica: [docs/](docs/)
