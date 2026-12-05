@@ -1,0 +1,119 @@
+{
+  "title": "International Fast Pay",
+  "uid": "international-fast-pay",
+  "tags": ["international-fast-pay", "kubernetes"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "time": { "from": "now-30m", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Pods listos",
+      "description": "Réplicas del Deployment que pasan la readinessProbe. Se esperan 2.",
+      "gridPos": { "x": 0, "y": 0, "w": 8, "h": 5 },
+      "targets": [
+        { "refId": "A", "expr": "sum(kube_deployment_status_replicas_ready{namespace=\"default\", deployment=\"international-fast-pay\"}) or vector(0)" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "red", "value": null },
+            { "color": "orange", "value": 1 },
+            { "color": "green", "value": 2 }
+          ] }
+        },
+        "overrides": []
+      },
+      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Reinicios",
+      "description": "Reinicios acumulados de los contenedores de los pods actuales.",
+      "gridPos": { "x": 8, "y": 0, "w": 8, "h": 5 },
+      "targets": [
+        { "refId": "A", "expr": "sum(kube_pod_container_status_restarts_total{namespace=\"default\", pod=~\"international-fast-pay.*\"})" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "green", "value": null },
+            { "color": "orange", "value": 1 },
+            { "color": "red", "value": 3 }
+          ] }
+        },
+        "overrides": []
+      },
+      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Latencia promedio",
+      "description": "Tiempo promedio de respuesta de la API en el último minuto.",
+      "gridPos": { "x": 16, "y": 0, "w": 8, "h": 5 },
+      "targets": [
+        { "refId": "A", "expr": "1000 * sum(rate(http_server_requests_seconds_sum{namespace=\"default\", job=\"international-fast-pay\", uri!~\"/q/.*\"}[1m])) / sum(rate(http_server_requests_seconds_count{namespace=\"default\", job=\"international-fast-pay\", uri!~\"/q/.*\"}[1m]))" }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 1,
+          "thresholds": { "mode": "absolute", "steps": [
+            { "color": "green", "value": null },
+            { "color": "orange", "value": 200 },
+            { "color": "red", "value": 500 }
+          ] }
+        },
+        "overrides": []
+      },
+      "options": { "colorMode": "value", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"] } }
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "CPU por pod (núcleos)",
+      "description": "Uso de CPU por pod. Límite definido en el Deployment: 0.5 núcleos.",
+      "gridPos": { "x": 0, "y": 5, "w": 12, "h": 8 },
+      "targets": [
+        { "refId": "A", "legendFormat": "{{pod}}", "expr": "sum by (pod) (rate(container_cpu_usage_seconds_total{namespace=\"default\", pod=~\"international-fast-pay.*\"}[2m]))" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "none", "decimals": 3 }, "overrides": [] }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Memoria por pod",
+      "description": "Memoria en uso por pod frente al límite del Deployment (256 MiB).",
+      "gridPos": { "x": 12, "y": 5, "w": 12, "h": 8 },
+      "targets": [
+        { "refId": "A", "legendFormat": "{{pod}}", "expr": "sum by (pod) (container_memory_working_set_bytes{namespace=\"default\", pod=~\"international-fast-pay.*\"})" },
+        { "refId": "B", "legendFormat": "Límite", "expr": "max(kube_pod_container_resource_limits{namespace=\"default\", pod=~\"international-fast-pay.*\", resource=\"memory\"})" }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "bytes" },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "Límite" },
+            "properties": [
+              { "id": "color", "value": { "mode": "fixed", "fixedColor": "red" } },
+              { "id": "custom.lineStyle", "value": { "fill": "dash", "dash": [10, 10] } }
+            ] }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Peticiones por segundo",
+      "description": "Tráfico de la API por endpoint y código de respuesta.",
+      "gridPos": { "x": 0, "y": 13, "w": 24, "h": 8 },
+      "targets": [
+        { "refId": "A", "legendFormat": "{{method}} {{uri}} {{status}}", "expr": "sum by (method, uri, status) (rate(http_server_requests_seconds_count{namespace=\"default\", job=\"international-fast-pay\", uri!~\"/q/.*\"}[1m]))" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps" }, "overrides": [] }
+    }
+  ]
+}
