@@ -1,0 +1,55 @@
+# Identidad de Jenkins dentro del clúster
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: jenkins-deployer
+  namespace: default
+---
+# Permisos mínimos para desplegar International Fast Pay
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: deployer-international-fast-pay
+  namespace: default
+rules:
+  # Actualizar SOLO el Deployment y el Service de International Fast Pay
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["international-fast-pay"]
+    verbs: ["get", "patch", "update"]
+  - apiGroups: [""]
+    resources: ["services"]
+    resourceNames: ["international-fast-pay"]
+    verbs: ["get", "patch", "update"]
+  # Solo lectura para seguir el avance del despliegue
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["list", "watch"]
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]
+---
+# Vincula la identidad con los permisos
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: jenkins-deployer-binding
+  namespace: default
+subjects:
+  - kind: ServiceAccount
+    name: jenkins-deployer
+    namespace: default
+roleRef:
+  kind: Role
+  name: deployer-international-fast-pay
+  apiGroup: rbac.authorization.k8s.io
+---
+# Token de larga duración para la ServiceAccount
+apiVersion: v1
+kind: Secret
+metadata:
+  name: jenkins-deployer-token
+  namespace: default
+  annotations:
+    kubernetes.io/service-account.name: jenkins-deployer
+type: kubernetes.io/service-account-token

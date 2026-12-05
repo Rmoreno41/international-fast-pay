@@ -3,8 +3,8 @@ pipeline {
 
     // Variables comunes a todos los stages
     environment {
-        IMAGEN  = 'rmoreno41/international-fast-pay'   // reemplaza por tu usuario
-        VERSION = "${env.BUILD_NUMBER}"                           // versión única por ejecución
+        IMAGEN  = 'rmoreno41/international-fast-pay'
+        VERSION = "${env.BUILD_NUMBER}"                 // versión única por ejecución
     }
 
     stages {
@@ -36,12 +36,29 @@ pipeline {
             }
         }
 
-        
-        // Despliegue agnóstico: la imagen versionada queda lista para cualquier
-        // entorno con contenedores. En la siguiente fase se despliega en Kubernetes.
-        stage('Desplegar') {
+        // Despliega la versión recién publicada en Kubernetes, usando la credencial
+        // de mínimo privilegio (ServiceAccount jenkins-deployer)
+        stage('Desplegar en Kubernetes') {
             steps {
-                echo "Imagen lista para desplegar: ${IMAGEN}:${VERSION}"
+                withCredentials([file(credentialsId: 'kubeconfig-ifp', variable: 'KUBECONFIG')]) {
+                    sh '''
+                        sed "s#image: rmoreno41/international-fast-pay:.*#image: $IMAGEN:$VERSION#" k8s/deployment.yaml \
+                          | kubectl apply -f -
+                        kubectl apply -f k8s/service.yaml
+                        kubectl annotate deployment/international-fast-pay \
+                          kubernetes.io/change-cause="Jenkins build $VERSION: imagen $IMAGEN:$VERSION" --overwrite
+                    '''
+                }
+            }
+        }
+
+        // Espera a que el rolling update termine; si los pods nuevos no quedan
+        // listos a tiempo, el pipeline falla en vez de reportar un éxito falso
+        stage('Verificar despliegue') {
+            steps {
+                withCredentials([file(credentialsId: 'kubeconfig-ifp', variable: 'KUBECONFIG')]) {
+                    sh 'kubectl rollout status deployment/international-fast-pay --timeout=180s'
+                }
             }
         }
     }
