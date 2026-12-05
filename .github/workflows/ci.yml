@@ -27,4 +27,8 @@ jobs:
       - name: Instalar dependencias
         run: mvn -B dependency:go-offline
       - name: Compilar y ejecutar pruebas
-        run: mvn -B verify      
+        run: mvn -B verify   
+      - name: Análisis de calidad con SonarCloud
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.qualitygate.wait=true     
