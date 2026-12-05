@@ -1,0 +1,409 @@
+Run snyk test --severity-threshold=high
+Testing  (pom.xml) ...
+
+Tested 109 dependencies for known issues, found 46 issues, 46 vulnerable paths.
+
+Open Security issues: 46
+
+ ✗ [HIGH] Allocation of Resources Without Limits or Throttling
+   Finding ID: SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924
+   Info: https://snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924
+   Introduced by: com.fasterxml.jackson.core:jackson-core
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > com.fasterxml.jackson.core:jackson-core@2.17.2
+
+ ✗ [HIGH] Allocation of Resources Without Limits or Throttling
+   Finding ID: SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551
+   Info: https://snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551
+   Introduced by: com.fasterxml.jackson.core:jackson-core
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > com.fasterxml.jackson.core:jackson-core@2.17.2
+
+ ✗ [HIGH] Allocation of Resources Without Limits or Throttling
+   Finding ID: SNYK-JAVA-COMFASTERXMLJACKSONCORE-18517159
+   Info: https://snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-18517159
+   Introduced by: com.fasterxml.jackson.core:jackson-core
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > com.fasterxml.jackson.core:jackson-core@2.17.2
+
+ ✗ [HIGH] Allocation of Resources Without Limits or Throttling
+   Finding ID: SNYK-JAVA-COMFASTERXMLJACKSONCORE-20059179
+   Info: https://snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-20059179
+   Introduced by: com.fasterxml.jackson.core:jackson-core
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > com.fasterxml.jackson.core:jackson-core@2.17.2
+
+ ✗ [HIGH] Denial of Service (DoS)
+   Finding ID: SNYK-JAVA-COMFASTERXMLJACKSONCORE-21193287
+   Info: https://snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-21193287
+   Introduced by: com.fasterxml.jackson.core:jackson-core
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > com.fasterxml.jackson.core:jackson-core@2.17.2
+
+ ✗ [HIGH] Allocation of Resources Without Limits or Throttling
+   Finding ID: SNYK-JAVA-IONETTY-11799531
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-11799531
+   Introduced by: io.netty:netty-codec-http2
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http2@4.1.111.Final
+
+ ✗ [HIGH] HTTP Request Smuggling
+   Finding ID: SNYK-JAVA-IONETTY-12485149
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-12485149
+   Introduced by: io.netty:netty-codec-http
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+
+ ✗ [HIGH] Improper Handling of Highly Compressed Data (Data Amplification)
+   Finding ID: SNYK-JAVA-IONETTY-12485150
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-12485150
+   Introduced by: io.netty:netty-codec-http
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+
+ ✗ [HIGH] Improper Handling of Highly Compressed Data (Data Amplification)
+   Finding ID: SNYK-JAVA-IONETTY-12485151
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-12485151
+   Introduced by: io.netty:netty-codec-http2
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http2@4.1.111.Final
+
+ ✗ [HIGH] HTTP Request Smuggling
+   Finding ID: SNYK-JAVA-IONETTY-15789756
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-15789756
+   Introduced by: io.netty:netty-codec-http
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+
+ ✗ [HIGH] Allocation of Resources Without Limits or Throttling
+   Finding ID: SNYK-JAVA-IONETTY-15789758
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-15789758
+   Introduced by: io.netty:netty-codec-http2
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http2@4.1.111.Final
+
+ ✗ [HIGH] Allocation of Resources Without Limits or Throttling
+   Finding ID: SNYK-JAVA-IONETTY-16438322
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-16438322
+   Introduced by: io.netty:netty-codec
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-rest-common@3.15.1 > io.quarkus:quarkus-vertx@3.15.1 > io.quarkus:quarkus-netty@3.15.1 > io.netty:netty-codec@4.1.111.Final
+
+ ✗ [HIGH] HTTP Request Smuggling
+   Finding ID: SNYK-JAVA-IONETTY-16438737
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-16438737
+   Introduced by: io.netty:netty-codec-http
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+
+ ✗ [HIGH] HTTP Request Smuggling
+   Finding ID: SNYK-JAVA-IONETTY-16438923
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-16438923
+   Introduced by: io.netty:netty-codec-http
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+
+ ✗ [HIGH] Improper Handling of Highly Compressed Data (Data Amplification)
+   Finding ID: SNYK-JAVA-IONETTY-16438929
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-16438929
+   Introduced by: io.netty:netty-codec-http2
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http2@4.1.111.Final
+
+ ✗ [HIGH] Improper Handling of Highly Compressed Data (Data Amplification)
+   Finding ID: SNYK-JAVA-IONETTY-16438930
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-16438930
+   Introduced by: io.netty:netty-codec
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-rest-common@3.15.1 > io.quarkus:quarkus-vertx@3.15.1 > io.quarkus:quarkus-netty@3.15.1 > io.netty:netty-codec@4.1.111.Final
+
+ ✗ [HIGH] HTTP Request Smuggling
+   Finding ID: SNYK-JAVA-IONETTY-16438934
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-16438934
+   Introduced by: io.netty:netty-codec-http
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+
+ ✗ [HIGH] Null Byte Interaction Error (Poison Null Byte)
+   Finding ID: SNYK-JAVA-IONETTY-16438938
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-16438938
+   Introduced by: io.netty:netty-codec-dns
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-resolver-dns@4.1.111.Final > io.netty:netty-codec-dns@4.1.111.Final
+
+ ✗ [HIGH] Allocation of Resources Without Limits or Throttling
+   Finding ID: SNYK-JAVA-IONETTY-17254117
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-17254117
+   Introduced by: io.netty:netty-handler
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-handler@4.1.111.Final
+
+ ✗ [HIGH] Insufficient Verification of Data Authenticity
+   Finding ID: SNYK-JAVA-IONETTY-17261020
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-17261020
+   Introduced by: io.netty:netty-resolver-dns
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-resolver-dns@4.1.111.Final
+
+ ✗ [HIGH] Insufficient Verification of Data Authenticity
+   Finding ID: SNYK-JAVA-IONETTY-17262734
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-17262734
+   Introduced by: io.netty:netty-resolver-dns
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-resolver-dns@4.1.111.Final
+
+ ✗ [HIGH] Missing Release of Resource after Effective Lifetime
+   Finding ID: SNYK-JAVA-IONETTY-17262766
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-17262766
+   Introduced by: io.netty:netty-codec-haproxy
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-rest-common@3.15.1 > io.quarkus:quarkus-vertx@3.15.1 > io.netty:netty-codec-haproxy@4.1.111.Final
+
+ ✗ [HIGH] Missing Release of Memory after Effective Lifetime
+   Finding ID: SNYK-JAVA-IONETTY-17311221
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-17311221
+   Introduced by: io.netty:netty-codec-haproxy
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-rest-common@3.15.1 > io.quarkus:quarkus-vertx@3.15.1 > io.netty:netty-codec-haproxy@4.1.111.Final
+
+ ✗ [HIGH] Improper Verification of Cryptographic Signature
+   Finding ID: SNYK-JAVA-IONETTY-17334567
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-17334567
+   Introduced by: io.netty:netty-handler
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-handler@4.1.111.Final
+
+ ✗ [HIGH] Allocation of Resources Without Limits or Throttling
+   Finding ID: SNYK-JAVA-IONETTY-18170202
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-18170202
+   Introduced by: io.netty:netty-codec-http
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+
+ ✗ [HIGH] Allocation of Resources Without Limits or Throttling
+   Finding ID: SNYK-JAVA-IONETTY-18170204
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-18170204
+   Introduced by: io.netty:netty-codec-http2
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http2@4.1.111.Final
+
+ ✗ [HIGH] Allocation of Resources Without Limits or Throttling
+   Finding ID: SNYK-JAVA-IONETTY-18170211
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-18170211
+   Introduced by: io.netty:netty-codec-haproxy
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-rest-common@3.15.1 > io.quarkus:quarkus-vertx@3.15.1 > io.netty:netty-codec-haproxy@4.1.111.Final
+
+ ✗ [HIGH] Allocation of Resources Without Limits or Throttling
+   Finding ID: SNYK-JAVA-IONETTY-18170213
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-18170213
+   Introduced by: io.netty:netty-codec-http
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+
+ ✗ [HIGH] Infinite loop
+   Finding ID: SNYK-JAVA-IONETTY-18230935
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-18230935
+   Introduced by: io.netty:netty-codec
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-rest-common@3.15.1 > io.quarkus:quarkus-vertx@3.15.1 > io.quarkus:quarkus-netty@3.15.1 > io.netty:netty-codec@4.1.111.Final
+
+ ✗ [HIGH] Allocation of Resources Without Limits or Throttling
+   Finding ID: SNYK-JAVA-IONETTY-18233079
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-18233079
+   Introduced by: io.netty:netty-codec-http
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+
+ ✗ [HIGH] Use of Cache Containing Sensitive Information
+   Finding ID: SNYK-JAVA-IONETTY-18956131
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-18956131
+   Introduced by: io.netty:netty-codec-http
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+
+ ✗ [HIGH] Improper Validation of Certificate with Host Mismatch
+   Finding ID: SNYK-JAVA-IONETTY-19233599
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-19233599
+   Introduced by: io.netty:netty-handler
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-handler@4.1.111.Final
+
+ ✗ [HIGH] Allocation of Resources Without Limits or Throttling
+   Finding ID: SNYK-JAVA-IONETTY-20074868
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-20074868
+   Introduced by: io.netty:netty-codec-http
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+
+ ✗ [HIGH] Improper Validation of Specified Quantity in Input
+   Finding ID: SNYK-JAVA-IONETTY-8707739
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-8707739
+   Introduced by: io.netty:netty-handler
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-handler@4.1.111.Final
+
+ ✗ [HIGH] Incorrect Authorization
+   Finding ID: SNYK-JAVA-IOQUARKUS-16420254
+   Info: https://snyk.io/vuln/SNYK-JAVA-IOQUARKUS-16420254
+   Introduced by: io.quarkus:quarkus-vertx-http
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-vertx-http@3.15.1
+
+ ✗ [HIGH] Path Equivalence
+   Finding ID: SNYK-JAVA-IOQUARKUS-17375081
+   Info: https://snyk.io/vuln/SNYK-JAVA-IOQUARKUS-17375081
+   Introduced by: io.quarkus:quarkus-vertx-http
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-vertx-http@3.15.1
+
+ ✗ [HIGH] Allocation of Resources Without Limits or Throttling
+   Finding ID: SNYK-JAVA-IOQUARKUSVERTXUTILS-14897052
+   Info: https://snyk.io/vuln/SNYK-JAVA-IOQUARKUSVERTXUTILS-14897052
+   Introduced by: io.quarkus.vertx.utils:quarkus-vertx-utils
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus.resteasy.reactive:resteasy-reactive-vertx@3.15.1 > io.quarkus.vertx.utils:quarkus-vertx-utils@3.15.1
+
+ ✗ [HIGH] Files or Directories Accessible to External Parties
+   Finding ID: SNYK-JAVA-IOVERTX-13669868
+   Info: https://snyk.io/vuln/SNYK-JAVA-IOVERTX-13669868
+   Introduced by: io.vertx:vertx-web
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus.resteasy.reactive:resteasy-reactive-vertx@3.15.1 > io.vertx:vertx-web@4.5.10
+
+ ✗ [HIGH] Origin Validation Error
+   Finding ID: SNYK-JAVA-IOVERTX-19433234
+   Info: https://snyk.io/vuln/SNYK-JAVA-IOVERTX-19433234
+   Introduced by: io.vertx:vertx-core
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10
+
+ ✗ [HIGH] Incorrect Authorization
+   Finding ID: SNYK-JAVA-IOVERTX-20954497
+   Info: https://snyk.io/vuln/SNYK-JAVA-IOVERTX-20954497
+   Introduced by: io.vertx:vertx-web
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus.resteasy.reactive:resteasy-reactive-vertx@3.15.1 > io.vertx:vertx-web@4.5.10
+
+ ✗ [HIGH] Allocation of Resources Without Limits or Throttling
+   Finding ID: SNYK-JAVA-IOVERTX-20954498
+   Info: https://snyk.io/vuln/SNYK-JAVA-IOVERTX-20954498
+   Introduced by: io.vertx:vertx-core
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10
+
+ ✗ [HIGH] Allocation of Resources Without Limits or Throttling
+   Finding ID: SNYK-JAVA-ORGECLIPSEPARSSON-17817925
+   Info: https://snyk.io/vuln/SNYK-JAVA-ORGECLIPSEPARSSON-17817925
+   Introduced by: org.eclipse.parsson:parsson
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-jsonp@3.15.1 > org.eclipse.parsson:parsson@1.1.7
+
+ ✗ [CRITICAL] Out-of-bounds Write (HTTP2Shell)
+   Finding ID: SNYK-JAVA-COMAAYUSHATHARVABROTLI4J-21762871
+   Info: https://snyk.io/vuln/SNYK-JAVA-COMAAYUSHATHARVABROTLI4J-21762871
+   Introduced by: com.aayushatharva.brotli4j:native-linux-x86_64
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-rest-common@3.15.1 > io.quarkus:quarkus-vertx@3.15.1 > io.quarkus:quarkus-netty@3.15.1 > com.aayushatharva.brotli4j:brotli4j@1.16.0 > com.aayushatharva.brotli4j:native-linux-x86_64@1.16.0
+
+ ✗ [CRITICAL] Out-of-bounds Write (HTTP2Shell)
+   Finding ID: SNYK-JAVA-COMAAYUSHATHARVABROTLI4J-21762877
+   Info: https://snyk.io/vuln/SNYK-JAVA-COMAAYUSHATHARVABROTLI4J-21762877
+   Introduced by: com.aayushatharva.brotli4j:brotli4j
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-rest-common@3.15.1 > io.quarkus:quarkus-vertx@3.15.1 > io.quarkus:quarkus-netty@3.15.1 > com.aayushatharva.brotli4j:brotli4j@1.16.0
+
+ ✗ [CRITICAL] Incorrect Comparison
+   Finding ID: SNYK-JAVA-IONETTY-17254120
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-17254120
+   Introduced by: io.netty:netty-handler
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-handler@4.1.111.Final
+
+ ✗ [CRITICAL] Improper Check for Unusual or Exceptional Conditions
+   Finding ID: SNYK-JAVA-IONETTY-19005879
+   Info: https://snyk.io/vuln/SNYK-JAVA-IONETTY-19005879
+   Introduced by: io.netty:netty-handler
+   Introduced through: co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-handler@4.1.111.Final
+
+Issues to fix by upgrading:
+
+  Upgrade io.quarkus:quarkus-rest@3.15.1 to io.quarkus:quarkus-rest@3.33.5 to fix
+  ✗ Allocation of Resources Without Limits or Throttling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15365924] in com.fasterxml.jackson.core:jackson-core@2.17.2
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > com.fasterxml.jackson.core:jackson-core@2.17.2
+  ✗ Allocation of Resources Without Limits or Throttling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-15907551] in com.fasterxml.jackson.core:jackson-core@2.17.2
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > com.fasterxml.jackson.core:jackson-core@2.17.2
+  ✗ Allocation of Resources Without Limits or Throttling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-18517159] in com.fasterxml.jackson.core:jackson-core@2.17.2
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > com.fasterxml.jackson.core:jackson-core@2.17.2
+  ✗ Allocation of Resources Without Limits or Throttling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-20059179] in com.fasterxml.jackson.core:jackson-core@2.17.2
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > com.fasterxml.jackson.core:jackson-core@2.17.2
+  ✗ Denial of Service (DoS) [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-COMFASTERXMLJACKSONCORE-21193287] in com.fasterxml.jackson.core:jackson-core@2.17.2
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > com.fasterxml.jackson.core:jackson-core@2.17.2
+  ✗ Allocation of Resources Without Limits or Throttling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-11799531] in io.netty:netty-codec-http2@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http2@4.1.111.Final
+  ✗ HTTP Request Smuggling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-12485149] in io.netty:netty-codec-http@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+  ✗ Improper Handling of Highly Compressed Data (Data Amplification) [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-12485150] in io.netty:netty-codec-http@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+  ✗ Improper Handling of Highly Compressed Data (Data Amplification) [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-12485151] in io.netty:netty-codec-http2@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http2@4.1.111.Final
+  ✗ HTTP Request Smuggling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-15789756] in io.netty:netty-codec-http@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+  ✗ Allocation of Resources Without Limits or Throttling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-15789758] in io.netty:netty-codec-http2@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http2@4.1.111.Final
+  ✗ Allocation of Resources Without Limits or Throttling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-16438322] in io.netty:netty-codec@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-rest-common@3.15.1 > io.quarkus:quarkus-vertx@3.15.1 > io.quarkus:quarkus-netty@3.15.1 > io.netty:netty-codec@4.1.111.Final
+  ✗ HTTP Request Smuggling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-16438737] in io.netty:netty-codec-http@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+  ✗ HTTP Request Smuggling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-16438923] in io.netty:netty-codec-http@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+  ✗ Improper Handling of Highly Compressed Data (Data Amplification) [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-16438929] in io.netty:netty-codec-http2@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http2@4.1.111.Final
+  ✗ Improper Handling of Highly Compressed Data (Data Amplification) [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-16438930] in io.netty:netty-codec@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-rest-common@3.15.1 > io.quarkus:quarkus-vertx@3.15.1 > io.quarkus:quarkus-netty@3.15.1 > io.netty:netty-codec@4.1.111.Final
+  ✗ HTTP Request Smuggling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-16438934] in io.netty:netty-codec-http@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+  ✗ Null Byte Interaction Error (Poison Null Byte) [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-16438938] in io.netty:netty-codec-dns@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-resolver-dns@4.1.111.Final > io.netty:netty-codec-dns@4.1.111.Final
+  ✗ Allocation of Resources Without Limits or Throttling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-17254117] in io.netty:netty-handler@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-handler@4.1.111.Final
+  ✗ Insufficient Verification of Data Authenticity [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-17261020] in io.netty:netty-resolver-dns@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-resolver-dns@4.1.111.Final
+  ✗ Insufficient Verification of Data Authenticity [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-17262734] in io.netty:netty-resolver-dns@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-resolver-dns@4.1.111.Final
+  ✗ Missing Release of Resource after Effective Lifetime [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-17262766] in io.netty:netty-codec-haproxy@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-rest-common@3.15.1 > io.quarkus:quarkus-vertx@3.15.1 > io.netty:netty-codec-haproxy@4.1.111.Final
+  ✗ Missing Release of Memory after Effective Lifetime [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-17311221] in io.netty:netty-codec-haproxy@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-rest-common@3.15.1 > io.quarkus:quarkus-vertx@3.15.1 > io.netty:netty-codec-haproxy@4.1.111.Final
+  ✗ Improper Verification of Cryptographic Signature [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-17334567] in io.netty:netty-handler@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-handler@4.1.111.Final
+  ✗ Allocation of Resources Without Limits or Throttling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-18170202] in io.netty:netty-codec-http@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+  ✗ Allocation of Resources Without Limits or Throttling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-18170204] in io.netty:netty-codec-http2@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http2@4.1.111.Final
+  ✗ Allocation of Resources Without Limits or Throttling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-18170211] in io.netty:netty-codec-haproxy@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-rest-common@3.15.1 > io.quarkus:quarkus-vertx@3.15.1 > io.netty:netty-codec-haproxy@4.1.111.Final
+  ✗ Allocation of Resources Without Limits or Throttling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-18170213] in io.netty:netty-codec-http@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+  ✗ Infinite loop [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-18230935] in io.netty:netty-codec@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-rest-common@3.15.1 > io.quarkus:quarkus-vertx@3.15.1 > io.quarkus:quarkus-netty@3.15.1 > io.netty:netty-codec@4.1.111.Final
+  ✗ Allocation of Resources Without Limits or Throttling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-18233079] in io.netty:netty-codec-http@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+  ✗ Use of Cache Containing Sensitive Information [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-18956131] in io.netty:netty-codec-http@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+  ✗ Improper Validation of Certificate with Host Mismatch [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-19233599] in io.netty:netty-handler@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-handler@4.1.111.Final
+  ✗ Allocation of Resources Without Limits or Throttling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-20074868] in io.netty:netty-codec-http@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-codec-http@4.1.111.Final
+  ✗ Improper Validation of Specified Quantity in Input [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-8707739] in io.netty:netty-handler@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-handler@4.1.111.Final
+  ✗ Incorrect Authorization [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IOQUARKUS-16420254] in io.quarkus:quarkus-vertx-http@3.15.1
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-vertx-http@3.15.1
+  ✗ Path Equivalence [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IOQUARKUS-17375081] in io.quarkus:quarkus-vertx-http@3.15.1
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-vertx-http@3.15.1
+  ✗ Allocation of Resources Without Limits or Throttling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IOQUARKUSVERTXUTILS-14897052] in io.quarkus.vertx.utils:quarkus-vertx-utils@3.15.1
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus.resteasy.reactive:resteasy-reactive-vertx@3.15.1 > io.quarkus.vertx.utils:quarkus-vertx-utils@3.15.1
+  ✗ Files or Directories Accessible to External Parties [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IOVERTX-13669868] in io.vertx:vertx-web@4.5.10
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus.resteasy.reactive:resteasy-reactive-vertx@3.15.1 > io.vertx:vertx-web@4.5.10
+  ✗ Origin Validation Error [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IOVERTX-19433234] in io.vertx:vertx-core@4.5.10
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10
+  ✗ Incorrect Authorization [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IOVERTX-20954497] in io.vertx:vertx-web@4.5.10
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus.resteasy.reactive:resteasy-reactive-vertx@3.15.1 > io.vertx:vertx-web@4.5.10
+  ✗ Allocation of Resources Without Limits or Throttling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-IOVERTX-20954498] in io.vertx:vertx-core@4.5.10
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10
+  ✗ Allocation of Resources Without Limits or Throttling [HIGH] [https://security.snyk.io/vuln/SNYK-JAVA-ORGECLIPSEPARSSON-17817925] in org.eclipse.parsson:parsson@1.1.7
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-jsonp@3.15.1 > org.eclipse.parsson:parsson@1.1.7
+  ✗ Out-of-bounds Write (HTTP2Shell) [CRITICAL] [https://security.snyk.io/vuln/SNYK-JAVA-COMAAYUSHATHARVABROTLI4J-21762877] in com.aayushatharva.brotli4j:brotli4j@1.16.0
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-rest-common@3.15.1 > io.quarkus:quarkus-vertx@3.15.1 > io.quarkus:quarkus-netty@3.15.1 > com.aayushatharva.brotli4j:brotli4j@1.16.0
+  ✗ Incorrect Comparison [CRITICAL] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-17254120] in io.netty:netty-handler@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-handler@4.1.111.Final
+  ✗ Improper Check for Unusual or Exceptional Conditions [CRITICAL] [https://security.snyk.io/vuln/SNYK-JAVA-IONETTY-19005879] in io.netty:netty-handler@4.1.111.Final
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-virtual-threads@3.15.1 > io.vertx:vertx-core@4.5.10 > io.netty:netty-handler@4.1.111.Final
+
+Issues with no direct upgrade or patch:
+  ✗ Out-of-bounds Write (HTTP2Shell) [CRITICAL] [https://security.snyk.io/vuln/SNYK-JAVA-COMAAYUSHATHARVABROTLI4J-21762871] in com.aayushatharva.brotli4j:native-linux-x86_64@1.16.0
+    introduced by co.ifp:international-fast-pay@1.0.0 > io.quarkus:quarkus-rest@3.15.1 > io.quarkus:quarkus-rest-common@3.15.1 > io.quarkus:quarkus-vertx@3.15.1 > io.quarkus:quarkus-netty@3.15.1 > com.aayushatharva.brotli4j:brotli4j@1.16.0 > com.aayushatharva.brotli4j:native-linux-x86_64@1.16.0
+  This issue was fixed in: 1.24.0
+
+╭─────────────────────────────────────────────────────────────────────────────────────────╮
+│ Test Summary                                                                            │
+│                                                                                         │
+│   Organization:                                                                         │
+│   Test type:         Software Composition Analysis                                      │
+│   Project name:      co.ifp:international-fast-pay                                      │
+│   Project path:      /home/runner/work/international-fast-pay/international-fast-pay    │
+│   Target file:       pom.xml                                                            │
+│                                                                                         │
+│   Total security issues: 46                                                             │
+│   Ignored: 0 [ 0 CRITICAL  0 HIGH  0 MEDIUM  0 LOW ]                                    │
+│   Open   : 46 [ 4 CRITICAL  42 HIGH  0 MEDIUM  0 LOW ]                                  │
+╰─────────────────────────────────────────────────────────────────────────────────────────╯
+
+
+💡 Tip
+
+   You are currently viewing results with --severity-threshold applied.
+   To view all issues, remove the --severity-threshold flag            
+                                                                       
+
+💡 Tip
+
+   To view ignored issues, use the --include-ignores option.
+                                                            
+
+Error: Process completed with exit code 1.
