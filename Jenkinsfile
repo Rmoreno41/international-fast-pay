@@ -1,6 +1,12 @@
 pipeline {
     agent any
 
+    // Revisa el repositorio cada 5 minutos y ejecuta el pipeline solo si hay
+    // cambios en main. Jenkins corre en local y GitHub no puede enviarle webhooks.
+    triggers {
+        pollSCM('H/5 * * * *')
+    }
+
     // Variables comunes a todos los stages
     environment {
         IMAGEN  = 'rmoreno41/international-fast-pay'

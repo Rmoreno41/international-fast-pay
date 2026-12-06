@@ -88,6 +88,8 @@ Configuración de SonarCloud en el `pom.xml`: organización `rmoreno41`, proyect
 
 Archivo: `Jenkinsfile`
 
+El pipeline se dispara solo: con `pollSCM('H/5 * * * *')`, Jenkins revisa el repositorio cada 5 minutos y ejecuta el pipeline cuando hay cambios en `main`. Se usa sondeo y no webhook porque Jenkins corre en local y GitHub no puede llegar a él.
+
 | Stage | Qué hace |
 |---|---|
 | Clonar repositorio | `checkout scm` |
