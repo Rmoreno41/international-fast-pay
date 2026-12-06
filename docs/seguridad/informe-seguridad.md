@@ -98,8 +98,6 @@ Jenkins despliega con la ServiceAccount `jenkins-deployer`, que solo puede leer 
 | Leer secretos del clúster | `no` |
 | Listar pods del namespace `kube-system` | `Forbidden` |
 
-*[Captura pendiente: salida de `auth can-i`]*
-
 ### Manejo de secretos
 
 - Tokens de SonarCloud y Snyk en los secretos de GitHub; credenciales de Docker Hub y kubeconfig en las credenciales de Jenkins. Ninguno está en el código.

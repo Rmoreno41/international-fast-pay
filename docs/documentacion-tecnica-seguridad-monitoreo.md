@@ -123,11 +123,6 @@ El registro de sondeo muestra que Jenkins consulta el repositorio cada 5 minutos
 
 ![International Fast Pay respondiendo desde Kubernetes](capturas/18-k8s-service-navegador-estado.png)
 
-Al borrar un pod a mano, el Deployment crea otro de inmediato para mantener las 2 réplicas:
-
-![Autorrecuperación](capturas/17-k8s-pod-recreado.png)
-*[Captura pendiente]*
-
 ### Monitoreo
 
 1. La aplicación publica sus métricas en `/q/metrics` (Micrometer):
