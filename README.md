@@ -39,7 +39,7 @@ Secretos usados en GitHub: `SONAR_TOKEN` y `SNYK_TOKEN`.
 
 ## CD con Jenkins
 
-Archivo: [`Jenkinsfile`](Jenkinsfile).
+Archivo: [`Jenkinsfile`](Jenkinsfile). Jenkins revisa el repositorio cada 5 minutos (`pollSCM`) y ejecuta el pipeline cuando hay cambios en `main`.
 
 | Stage | Qué hace |
 |---|---|
