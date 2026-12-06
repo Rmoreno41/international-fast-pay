@@ -35,6 +35,20 @@ uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
 
 La misma práctica se aplicó desde el inicio a la action de Snyk (`snyk/actions/setup@9adf32b... # v1.0.0`).
 
+### Estado actual del proyecto en SonarCloud
+
+| Métrica | Valor |
+|---|---|
+| Quality Gate | Passed |
+| Issues abiertos | 0 |
+| Duplicación | 0.0 % |
+| Cobertura de pruebas | 100 % |
+| Líneas de código | 138 |
+
+![Overview de SonarCloud](../capturas/33-sonarcloud-overview-cobertura.png)
+
+La cobertura del 100 % se explica porque la aplicación tiene un solo endpoint y una prueba que lo recorre completo. Indica qué líneas se ejecutan durante las pruebas, no qué tan buenas son las pruebas; a medida que el servicio crezca, conviene exigir un mínimo de cobertura en el Quality Gate y revisar también los casos de error.
+
 ## 3. Resultados de Snyk
 
 ### Antes: Quarkus 3.15.1
@@ -63,10 +77,13 @@ Snyk recomendó actualizar Quarkus a 3.33.5. Se cambió una sola propiedad del `
 
 ### Después: Quarkus 3.33.5
 
-- **Vulnerabilidades altas y críticas:** 0. El paso de Snyk pasó en verde (ejecución #23 del CI).
+- **Dependencias analizadas:** 125. Son más que antes (109) porque después se agregó Micrometer para las métricas.
+- **Vulnerabilidades altas y críticas:** 0. El paso de Snyk pasa en verde desde la ejecución #23 del CI.
 - La versión corregida se desplegó en Kubernetes con el build #2 de Jenkins (imagen `rmoreno41/international-fast-pay:2`).
 
-*[Captura pendiente: log del paso de Snyk en verde]*
+![Snyk sin vulnerabilidades altas ni críticas](../capturas/32-snyk-sin-vulnerabilidades.png)
+
+Con `--severity-threshold=high`, Snyk solo reporta las vulnerabilidades altas y críticas. Las medias y bajas, si existen, no aparecen en este resultado.
 
 ## 4. Controles adicionales
 
