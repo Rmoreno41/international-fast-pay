@@ -3,7 +3,6 @@
 Laboratorio técnico, Actividad 1 (segunda entrega del proyecto) – Fundamentos de DevOps.
 Repositorio: https://github.com/Rmoreno41/international-fast-pay
 
-> BORRADOR. Las secciones 1 a 6 describen lo construido. La sección 7 (reflexión) está en notas para redactarla.
 
 ## 1. Introducción
 
@@ -36,13 +35,15 @@ Un ejemplo real del flujo completo es la actualización de Quarkus:
 2. Se actualizó Quarkus de 3.15.1 a 3.33.5 en la misma rama; el CI pasó y se hizo merge.
 3. Jenkins construyó la imagen `:2`, la publicó y la desplegó en Kubernetes con un rolling update, sin cortar el servicio.
 
-Cada despliegue queda anotado en el historial del Deployment con el número de build de Jenkins:
+Cada despliegue de Jenkins queda anotado en el historial del Deployment con su número de build:
 
-```
-REVISION  CHANGE-CAUSE
-3         Jenkins build 2: imagen rmoreno41/international-fast-pay:2
-4         Jenkins build 3: imagen rmoreno41/international-fast-pay:3
-```
+![Historial de despliegues](capturas/21-rollout-history-jenkins.png)
+
+En el historial hay dos revisiones con "Jenkins build 4". La revisión 6 no fue un despliegue de Jenkins: es la versión inexistente `:999` de la simulación 1 (sección 6), aplicada a mano con `kubectl set image`. Ese comando no actualiza la anotación, así que la revisión heredó el texto del build anterior. La revisión 7 es el rollback: Kubernetes reactivó la revisión 5 y le asignó un número nuevo, por eso la 5 ya no aparece.
+
+![Detalle de la revisión 6](capturas/21a-rollout-revision6-imagen-999.png)
+
+Solo los cambios que pasan por el pipeline quedan registrados correctamente; un cambio manual deja un historial engañoso.
 
 ## 3. Herramientas y justificación
 
@@ -101,7 +102,14 @@ El pipeline se dispara solo: con `pollSCM('H/5 * * * *')`, Jenkins revisa el rep
 `kubectl apply` responde apenas Kubernetes acepta el cambio, no cuando los pods están funcionando. El stage de verificación evita que Jenkins reporte un éxito con la aplicación caída.
 
 ![Stages del build en Jenkins](capturas/20-jenkins-stages-cd-kubernetes.png)
-*[Captura pendiente: stages del último build en verde]*
+
+El build #5 incluyó tres commits, con su autor y hora, lo que da trazabilidad del commit al despliegue:
+
+![Commits incluidos en el build #5](capturas/20a-jenkins-build5-cambios-incluidos.png)
+
+El registro de sondeo muestra que Jenkins consulta el repositorio cada 5 minutos; cuando la última revisión de `main` ya fue construida, no ejecuta nada:
+
+![Registro de sondeo de Jenkins](capturas/20b-jenkins-polling-scm.png)
 
 ### Kubernetes
 
@@ -208,21 +216,15 @@ Valores observados: cada pod usa entre 83 y 86 MiB de los 256 MiB del límite; l
 
 ## 7. Reflexión sobre eficiencia operativa
 
-> NOTAS PARA REDACTAR (borrar este bloque al escribir la sección).
->
-> Datos para usar:
-> - Caída real del 5 de diciembre a las 17:41 (sondas con 1 s de espera, CPU cerca del límite, los dos pods reiniciados a la vez): se detectó 13 minutos después, por casualidad, al armar el dashboard. Con la alerta, la misma caída en la simulación 2 se detectó en 37 s.
-> - En la simulación 2 el tiempo humano (1 min 36 s) pesó más que la recuperación técnica (24 s).
-> - La simulación 1 no tuvo impacto; la caída real sí, porque afectó lo que ya estaba corriendo.
-> - La corrección de Snyk estuvo en el código a las 10:58 y en producción a las 16:38.
-> - Varios problemas del día fueron "funciona en un entorno y no en otro": versión del plugin de compilación, versión de Maven, puerto ocupado por Jenkins, permiso de ejecución de `mvnw` en Linux. Se resolvieron fijando versiones y quitando dependencias del entorno.
-> - Limitaciones: entorno local; la alerta no llega a un canal (Slack o correo); `deployment.yaml` tiene la imagen `:1` y aplicarlo a mano desplegaría una versión vulnerable.
->
-> Preguntas para guiar la reflexión:
-> - ¿Qué cambió en tiempo y en confianza al automatizar el despliegue y la verificación?
-> - ¿Qué parte del ciclo sigue dependiendo de personas y cómo se reduciría (runbook, notificaciones)?
-> - ¿Cómo se relaciona lo vivido con las tres vías (flujo, retroalimentación, aprendizaje)?
-> - ¿Qué harías distinto si esto fuera la plataforma de pagos en producción?
+Parto de mi experiencia personal. Trabajo en una empresa con sistemas legados que incorporó DevOps hace apenas dos años, por la necesidad de desplegar más rápido. Después de este curso quedo preocupado: al entender la cultura DevOps a profundidad, veo que en mi empresa no se implementó DevOps, solo se adoptaron herramientas. Eso es lo más valioso que me deja el curso: las herramientas por sí solas no bastan; su valor aparece cuando se integran con la cultura.
+
+El taller lo demuestra en la práctica. Una implementación correcta evita errores humanos que pueden ser muy costosos. Hoy un commit en main llega solo hasta Kubernetes, pasando por cinco controles, sin que nadie ejecute un comando. En cambio, cada paso manual genera sobrecostos, y lo viví en el propio taller: la corrección de las vulnerabilidades estuvo lista en el código a las 10:58, pero llegó a producción a las 4:38, porque todavía no existía el despliegue automático. Además, el único registro engañoso en el historial de despliegues lo dejó un cambio hecho a mano.
+
+Entre las herramientas, considero que Snyk es fundamental. Con la llegada de la IA se están encontrando vulnerabilidades en librerías que llevaban años funcionando, posiblemente de forma insegura, y herramientas como esta, con su base de datos actualizada, nos permiten reaccionar a tiempo. En este proyecto mi código tenía pocas líneas y, aun así, la aplicación heredaba 46 vulnerabilidades de sus dependencias.
+
+Por último, la observabilidad con Prometheus y Grafana conecta directamente con la segunda vía de DevOps: la retroalimentación. Monitorear permite mantener la calidad del sistema y actuar sobre los incidentes, pero sobre todo aprender de ellos. La caída real que tuvimos se detectó 13 minutos después y por casualidad; con la alerta configurada, una caída similar en la simulación se detectó en 37 segundos. Ahora lo que más tiempo toma es la respuesta humana, y ese es el siguiente punto a mejorar.
+
+Esto me hizo pensar en una idea de SRE: los accidentes son normales, y casi siempre vienen de una protección que falta más que de un error de alguien. En nuestra caída no hubo un culpable, hubo una sonda con la configuración por defecto y ninguna alerta. Por eso me parece más realista invertir en detectar y recuperar rápido que pretender que nunca va a fallar nada.
 
 ## 8. Mejoras propuestas
 
